@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta http-equiv="Accept-CH" content="DPR, Viewport-Width, Width">
+<link rel="icon" href="/pblogo.png" type="image/gif">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      media="print" onload="this.media='all'" />
+<noscript>
+  <link
+          href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+          rel="stylesheet">
+</noscript>
+
+
+<link rel="stylesheet" href="/css/font.css" media="all">
+
+
+
+<meta property="og:url" content="http://localhost:1313/blogs/bsed-sql-database-project/">
+	<meta property="og:site_name" content="Poonam Bagga Profile">
+	<meta property="og:title" content="SQL & Excel Database Model">
+	<meta property="og:description" content="Designing and normalizing a 6-table, 75-record relational database in MySQL and Excel based on a decade of event planning and decor industry experience.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blogs">
+		<meta property="article:published_time" content="2026-12-04T15:30:00-05:00">
+		<meta property="article:modified_time" content="2026-12-04T15:30:00-05:00">
+		<meta property="article:tag" content="SQL">
+		<meta property="article:tag" content="MySQL">
+		<meta property="article:tag" content="Database Design">
+		<meta property="article:tag" content="3NF">
+		<meta property="article:tag" content="Excel">
+		<meta property="article:tag" content="Data Analytics">
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="SQL & Excel Database Model">
+	<meta name="twitter:description" content="Designing and normalizing a 6-table, 75-record relational database in MySQL and Excel based on a decade of event planning and decor industry experience.">
+
+
+
+
+
+<link rel="stylesheet" href="/bootstrap-5/css/bootstrap.min.css" media="all"><link rel="stylesheet" href="/css/header.css" media="all">
+<link rel="stylesheet" href="/css/language-switcher.css" media="all">
+<link rel="stylesheet" href="/css/footer.css" media="all">
+
+
+<link rel="stylesheet" href="/css/theme.css" media="all">
+
+<style>
+    :root {
+        --text-color: #343a40;
+        --text-secondary-color: #6c757d;
+        --text-link-color: #007bff;
+        --background-color: #eaedf0;
+        --secondary-background-color: #64ffda1a;
+        --primary-color: #007bff;
+        --secondary-color: #f8f9fa;
+
+         
+        --text-color-dark: #e4e6eb;
+        --text-secondary-color-dark: #b0b3b8;
+        --text-link-color-dark: #ffffff;
+        --background-color-dark: #18191a;
+        --secondary-background-color-dark: #212529;
+        --primary-color-dark: #ffffff;
+        --secondary-color-dark: #212529;
+    }
+    body {
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    html {
+        background-color: var(--background-color) !important;
+    }
+
+    body::-webkit-scrollbar {
+        height: 0px;
+        width: 8px;
+        background-color: var(--background-color);
+    }
+
+    ::-webkit-scrollbar-track {
+        border-radius: 1rem;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 1rem;
+        background: #b0b0b0;
+        outline: 1px solid var(--background-color);
+    }
+
+    #search-content::-webkit-scrollbar {
+        width: .5em;
+        height: .1em;
+        background-color: var(--background-color);
+    }
+</style>
+
+
+
+<meta name="description" content="Designing and normalizing a 6-table, 75-record relational database in MySQL and Excel based on a decade of event planning and decor industry experience.">
+<link rel="stylesheet" href="/css/single.css">
+
+
+<script defer src="/fontawesome-6/all-6.4.2.js"></script>
+
+
+  
+  
+
+  <title>
+SQL &amp; Excel Database Model | Poonam Bagga Profile
+
+  </title>
+</head>
+
+<body class="light">
+  
+  
+<script>
+    let localStorageValue = localStorage.getItem("pref-theme");
+    let mediaQuery = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    switch (localStorageValue) {
+        case "dark":
+            document.documentElement.classList.add('dark');
+            document.body.classList.add('dark');
+            break;
+        case "light":
+            document.body.classList.remove('dark');
+            document.documentElement.classList.remove('dark');
+            break;
+        default:
+            if (mediaQuery) {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            }
+            break;
+    }
+</script>
+
+
+
+
+<script>
+    var prevScrollPos = window.pageYOffset;
+    window.addEventListener("scroll", function showHeaderOnScroll() {
+        let profileHeaderElem = document.getElementById("profileHeader");
+        let currentScrollPos = window.pageYOffset;
+        let resetHeaderStyle = false;
+        let showNavBarOnScrollUp =  true ;
+        let showNavBar = showNavBarOnScrollUp ? prevScrollPos > currentScrollPos : currentScrollPos > 0;
+        if (showNavBar) {
+            profileHeaderElem.classList.add("showHeaderOnTop");
+        } else {
+            resetHeaderStyle = true;
+        }
+        if(currentScrollPos === 0) {
+            resetHeaderStyle = true;
+        }
+        if(resetHeaderStyle) {
+            profileHeaderElem.classList.remove("showHeaderOnTop");
+        }
+        prevScrollPos = currentScrollPos;
+    });
+</script>
+
+
+
+<header id="profileHeader">
+    <nav class="pt-3 navbar navbar-expand-lg animate">
+        <div class="container-fluid mx-xs-2 mx-sm-5 mx-md-5 mx-lg-5">
+            
+            <a class="navbar-brand primary-font text-wrap" href="/">
+                
+                <img src="/pblogo.png" width="30" height="30"
+                    class="d-inline-block align-top">
+                Poonam Bagga Profile
+                
+            </a>
+
+            
+                <div>
+                    <input id="search" autocomplete="off" class="form-control mr-sm-2 d-none d-md-block" placeholder='Search...'
+                        aria-label="Search" oninput="searchOnChange(event)">
+                </div>
+            
+
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <svg aria-hidden="true" height="24" viewBox="0 0 16 16" version="1.1" width="24" data-view-component="true">
+                    <path fill-rule="evenodd" d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"></path>
+                </svg>
+            </button>
+
+            
+            <div class="collapse navbar-collapse text-wrap primary-font" id="navbarContent">
+                <ul class="navbar-nav ms-auto text-center">
+                    
+                        <li class="nav-item navbar-text d-block d-md-none">
+                            <div class="nav-link">
+                                <input id="search" autocomplete="off" class="form-control mr-sm-2" placeholder='Search...' aria-label="Search" oninput="searchOnChange(event)">
+                            </div>
+                        </li>
+                    
+
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#about" aria-label="about">
+                            About Me
+                        </a>
+                    </li>
+                    
+
+                    
+
+                    
+
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#projects"
+                            aria-label="projects">
+                            Projects
+                        </a>
+                    </li>
+                    
+
+                    
+
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#contact"
+                            aria-label="contact">
+                            Contact
+                        </a>
+                    </li>
+                    
+
+                    
+
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/blogs" title="Blog posts">
+                            
+                            Blog
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/gallery" title="Image gallery">
+                            
+                            Gallery
+                        </a>
+                    </li>
+                    
+                    
+
+                    <li class="nav-item navbar-text">
+                        
+                        <div class="text-center">
+                            <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                                <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                                <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </li>
+                    
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+<div id="content">
+<section id="single">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-12 col-lg-9">
+        <div class="pr-lg-4">
+          <div class="title mb-5">
+            <h1 class="text-center mb-4">SQL &amp; Excel Database Model</h1>
+            <div class="text-center">
+              
+                Poonam Bagga
+                <small>|</small>
+              
+              Dec 4, 2026
+
+              
+            </div>
+          </div>
+          
+          <div class="featured-image">
+            <img class="img-fluid mx-auto d-block" src="/images/projects/bsed-er-diagram.jpg" alt="SQL &amp; Excel Database Model">
+          </div>
+          
+          <article class="page-content  p-2">
+          <h2 id="why-i-built-this-project">Why I Built This Project</h2>
+<p><strong>Birchwood &amp; Saffron Event Decor (BSED)</strong> Database Model</p>
+<p>After nearly a decade in the event planning and luxury decor industry, I wanted to translate real operational workflows into a relational database model.</p>
+<p>The Birchwood &amp; Saffron Event Decor (BSED) project combines domain expertise with SQL database design, demonstrating how inventory management, supplier relationships, client bookings, asset allocations, and maintenance tracking can be structured within a normalized MySQL database.</p>
+<p>This project bridges my domain expertise in event management with my technical skills in SQL querying, data modeling, and cross-platform data reconciliation.</p>
+<blockquote>
+<p><strong>Privacy &amp; Synthetic Data Disclaimer</strong>: All company names, personal names, supplier records, venues, reserved domains (<code>@example.ca</code>, <code>@example.org</code>, <code>@example.in</code>), and <code>555-01XX</code> telephone numbers are 100% synthetic (2024 – 2025) with zero real-world business or personal references.</p>
+</blockquote>
+<hr>
+<h2 id="executive-kpis--financial-summary">Executive KPIs &amp; Financial Summary</h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">Metric / KPI</th>
+					<th style="text-align: center">Value</th>
+					<th style="text-align: left">Business Purpose &amp; Audit Note</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Total Inventory Valuation</strong></td>
+					<td style="text-align: center"><strong>$100,000.00</strong></td>
+					<td style="text-align: left">Physical asset valuation across 12 active decor SKU lines (212 units)</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Total Contracted Event Pipeline</strong></td>
+					<td style="text-align: center"><strong>$120,850.00</strong></td>
+					<td style="text-align: left">Gross contracted booking revenue across 12 events (3,580 total guests)</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Confirmed Event Revenue Only</strong></td>
+					<td style="text-align: center"><strong>$69,250.00</strong></td>
+					<td style="text-align: left">Locked-in revenue from confirmed upcoming events</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Total Asset Rental Allocations</strong></td>
+					<td style="text-align: center"><strong>$22,455.00</strong></td>
+					<td style="text-align: left">Direct line-item rental revenue across 15 allocation records (190 units)</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Total Maintenance &amp; Restock Spend</strong></td>
+					<td style="text-align: center"><strong>$3,110.00</strong></td>
+					<td style="text-align: left">Upkeep, sanitization, brass lacquering &amp; botanical restoration costs</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Net Asset Rental Contribution</strong></td>
+					<td style="text-align: center"><strong>$19,345.00</strong></td>
+					<td style="text-align: left">Gross line-item rental yield ($22,455.00) minus maintenance spend ($3,110.00)</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="normalized-3nf-database-architecture-6-tables--75-records">Normalized 3NF Database Architecture (6 Tables | 75 Records)</h2>
+<ul>
+<li><strong><code>Inventory_Assets</code> (12 records):</strong> Tracks physical decor SKUs, categories, stock quantities (<code>212</code> units), unit replacement costs, storage zones, condition statuses (<code>CHECK</code> constraint), and a virtual generated <code>total_asset_value</code> column (<code>$100,000.00</code>).</li>
+<li><strong><code>Artisan_Suppliers</code> (12 records):</strong> Stores approved vendor contacts across Canada and India, primary trade specialties, and restock lead times (<code>4</code> to <code>30</code> days).</li>
+<li><strong><code>Client_Accounts</code> (12 records):</strong> Manages private wedding couples, corporate venues, non-profit galas, and event agencies.</li>
+<li><strong><code>Event_Bookings</code> (12 records):</strong> Records event titles, dates, venues, guest counts, contract totals (<code>$120,850.00</code>), and booking statuses (<code>Confirmed</code>, <code>Completed</code>, <code>Pending Deposit</code>).</li>
+<li><strong><code>Booking_Asset_Allocations</code> (15 records):</strong> Junction table resolving the many-to-many relationship between events and inventory SKUs, with unit rental rates, logistics statuses (<code>Returned Clean</code>, <code>Scheduled</code>, <code>Reserved</code>), and a generated <code>line_rental_total</code> column (<code>$22,455.00</code>).</li>
+<li><strong><code>Maintenance_And_Restock_Logs</code> (12 records):</strong> Tracks refurbishment, sanitization, and repair costs (<code>$3,110.00</code>) linked to both assets and suppliers.</li>
+</ul>
+<p>Why 3NF was Important and Normalization Matters</p>
+<ul>
+<li>Prevents duplicate client records</li>
+<li>Reduces storage redundancy</li>
+<li>Improves update consistency</li>
+<li>Supports referential integrity</li>
+<li>Simplifies reporting queries</li>
+</ul>
+<h3 id="how-the-6-tables-connect-one-to-many-relationships">How the 6 Tables Connect (One-to-Many Relationships)</h3>
+<blockquote>
+<p>Each relationship connects a parent table&rsquo;s <strong>Primary Key (1)</strong> to a child table&rsquo;s <strong>Foreign Key (Many)</strong>:</p>
+</blockquote>
+<ul>
+<li><strong><code>Client_Accounts</code> to <code>Event_Bookings</code>:</strong> A single client account can have multiple event bookings linked through <code>client_id</code>.</li>
+<li><strong><code>Event_Bookings</code> to <code>Booking_Asset_Allocations</code>:</strong> Each event booking can reserve multiple decor items linked through <code>booking_id</code>.</li>
+<li><strong><code>Inventory_Assets</code> to <code>Booking_Asset_Allocations</code>:</strong> Each inventory SKU can be booked across multiple events linked through <code>asset_id</code>.</li>
+<li><strong><code>Inventory_Assets</code> to <code>Maintenance_And_Restock_Logs</code>:</strong> Each inventory SKU can have multiple maintenance or restock logs linked through <code>asset_id</code>.</li>
+<li><strong><code>Artisan_Suppliers</code> to <code>Maintenance_And_Restock_Logs</code>:</strong> Each supplier can handle multiple maintenance or restock jobs linked through <code>supplier_id</code>.</li>
+</ul>
+<p><img src="/images/projects/bsed-chen-er-diagram.png" alt="Birchwood &amp; Saffron Event Decor — Chen Notation ER Diagram">
+<em>Figure 2: Conceptual Entity-Relationship (ER) diagram in Chen notation showing entities, attributes, and 1:M relationships.</em></p>
+<hr>
+<h2 id="featured-sql-query-highlights">Featured SQL Query Highlights</h2>
+<h4 id="1-asset-utilization--rental-revenue-inner-join--group-by">1. Asset Utilization &amp; Rental Revenue (<code>INNER JOIN</code> + <code>GROUP BY</code>)</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> 
+</span></span><span style="display:flex;"><span>    ia.asset_id,
+</span></span><span style="display:flex;"><span>    ia.item_name,
+</span></span><span style="display:flex;"><span>    ia.category,
+</span></span><span style="display:flex;"><span>    ia.qty_in_stock,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">SUM</span>(ba.qty_allocated) <span style="color:#66d9ef">AS</span> total_qty_booked,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">SUM</span>(ba.qty_allocated <span style="color:#f92672">*</span> ba.rental_rate_per_unit) <span style="color:#66d9ef">AS</span> total_rental_revenue,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">COUNT</span>(ba.booking_id) <span style="color:#66d9ef">AS</span> times_booked
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> Inventory_Assets <span style="color:#66d9ef">AS</span> ia
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> Booking_Asset_Allocations <span style="color:#66d9ef">AS</span> ba
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">ON</span> ia.asset_id <span style="color:#f92672">=</span> ba.asset_id
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> ia.asset_id, ia.item_name, ia.category, ia.qty_in_stock
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">HAVING</span> <span style="color:#66d9ef">COUNT</span>(ba.booking_id) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> ia.asset_id <span style="color:#66d9ef">DESC</span>;
+</span></span></code></pre></div><p>This query combines inventory and booking allocation data using an <code>INNER JOIN</code>, aggregate functions (<code>SUM</code> and <code>COUNT</code>), and a <code>HAVING</code> filter (<code>times_booked &gt; 1</code>) to isolate high-demand decor items booked across multiple events. Highlighting repeat-booked SKUs helps planners prioritize restocking and pricing strategies for top-performing assets.</p>
+<p><strong>Query Output (3 Repeat-Booked SKUs):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">asset_id</th>
+					<th style="text-align: left">item_name</th>
+					<th style="text-align: left">category</th>
+					<th style="text-align: center">qty_in_stock</th>
+					<th style="text-align: center">total_qty_booked</th>
+					<th style="text-align: center">total_rental_revenue</th>
+					<th style="text-align: center">times_booked</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>INV108</code></td>
+					<td style="text-align: left">Silk Marigold, Rose and &amp; Jasmine vines (50ft)</td>
+					<td style="text-align: left">Flowers &amp; Botanicals</td>
+					<td style="text-align: center">30</td>
+					<td style="text-align: center">45</td>
+					<td style="text-align: center">$2,925.00</td>
+					<td style="text-align: center">2</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>INV106</code></td>
+					<td style="text-align: left">Hand-Carved decorative lanterns-matka sets</td>
+					<td style="text-align: left">South Asian Decor</td>
+					<td style="text-align: center">18</td>
+					<td style="text-align: center">26</td>
+					<td style="text-align: center">$2,860.00</td>
+					<td style="text-align: center">2</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>INV107</code></td>
+					<td style="text-align: left">Fiberglass- Acrylic-carved Backdrop frames</td>
+					<td style="text-align: left">Backdrops</td>
+					<td style="text-align: center">8</td>
+					<td style="text-align: center">8</td>
+					<td style="text-align: center">$2,400.00</td>
+					<td style="text-align: center">2</td>
+			</tr>
+	</tbody>
+</table>
+<h4 id="2-unallocated-event-detection-not-in-nested-subquery">2. Unallocated Event Detection (<code>NOT IN</code> Nested Subquery)</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> 
+</span></span><span style="display:flex;"><span>    booking_id,
+</span></span><span style="display:flex;"><span>    event_title,
+</span></span><span style="display:flex;"><span>    event_date,
+</span></span><span style="display:flex;"><span>    booking_status,
+</span></span><span style="display:flex;"><span>    contract_total
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> Event_Bookings
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> booking_id <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">IN</span> ( 
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">SELECT</span> booking_id
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">FROM</span> Booking_Asset_Allocations
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> event_date;
+</span></span></code></pre></div><p>This query uses a <code>NOT IN</code> nested subquery to compare <code>Event_Bookings</code> against <code>Booking_Asset_Allocations</code> and identify scheduled events that do not yet have decor items assigned. In an event operations setting, this serves as an automated audit check so planners can follow up on pending deposits or finalize decor selections ahead of event dates.</p>
+<p><strong>Query Output (2 Unallocated Events):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">booking_id</th>
+					<th style="text-align: left">event_title</th>
+					<th style="text-align: center">event_date</th>
+					<th style="text-align: left">booking_status</th>
+					<th style="text-align: center">contract_total</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>EVT409</code></td>
+					<td style="text-align: left">Modern Minimalist Archway Wedding</td>
+					<td style="text-align: center">2025-07-25</td>
+					<td style="text-align: left">Confirmed</td>
+					<td style="text-align: center">$8,100.00</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>EVT412</code></td>
+					<td style="text-align: left">Keynote Stage &amp; Lounge Installation</td>
+					<td style="text-align: center">2025-11-18</td>
+					<td style="text-align: left">Pending Deposit</td>
+					<td style="text-align: center">$9,500.00</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="key-business-insights">Key Business Insights</h2>
+<ul>
+<li><strong>100% Core Catalog Utilization:</strong> All 12 inventory SKU lines were allocated across active bookings, generating <strong>$22,455.00</strong> in direct line-item rental revenue against <strong>$3,110.00</strong> in maintenance spend (<strong>$19,345.00</strong> net asset rental contribution).</li>
+<li><strong>Proactive Pipeline Gap Detection:</strong> Cross-referencing <code>Event_Bookings</code> with <code>Booking_Asset_Allocations</code> via a <code>NOT IN</code> subquery flagged two unallocated bookings; one pending deposit (<code>EVT412</code>) and one confirmed event awaiting final decor selection (<code>EVT409</code>).</li>
+<li><strong>Capital Concentration:</strong> <strong>South Asian Decor</strong> (<code>$25,100.00</code>) and <strong>Flowers &amp; Botanicals</strong> (<code>$22,900.00</code>) account for <strong>48%</strong> of the studio&rsquo;s <code>$100,000.00</code> physical inventory capital.</li>
+</ul>
+<hr>
+<h2 id="technologies-used">Technologies Used</h2>
+<ul>
+<li>MySQL Workbench</li>
+<li>SQL (DDL, DML, Joins, Subqueries, Views)</li>
+<li>Database Normalization (3NF)</li>
+<li>Microsoft Excel</li>
+<li>Relational Data Modeling</li>
+<li>ER Diagram Design</li>
+<li>Data Validation &amp; Reconciliation</li>
+</ul>
+<hr>
+<h2 id="challenges-encountered">Challenges Encountered</h2>
+<ul>
+<li>Correcting mismatches between Excel and SQL records</li>
+<li>Resolving GROUP BY aggregation issues</li>
+<li>Identifying missing allocation records</li>
+<li>Validating foreign-key relationships</li>
+<li>Reconciling query outputs after data updates</li>
+</ul>
+<hr>
+<h2 id="reference">Reference</h2>
+<ul>
+<li>Shellman, M., Afyouni, H., Pratt, P. J., &amp; Last, M. Z. (2021). <em>A Guide to SQL</em> (10th ed.). Cengage.</li>
+</ul>
+
+          </article>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-3">
+        <div id="stickySideBar" class="sticky-sidebar">
+          
+          <aside class="toc">
+              <h5>
+                Table Of Contents
+              </h5>
+              <div class="toc-content">
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#why-i-built-this-project">Why I Built This Project</a></li>
+    <li><a href="#executive-kpis--financial-summary">Executive KPIs &amp; Financial Summary</a></li>
+    <li><a href="#normalized-3nf-database-architecture-6-tables--75-records">Normalized 3NF Database Architecture (6 Tables | 75 Records)</a>
+      <ul>
+        <li><a href="#how-the-6-tables-connect-one-to-many-relationships">How the 6 Tables Connect (One-to-Many Relationships)</a></li>
+      </ul>
+    </li>
+    <li><a href="#featured-sql-query-highlights">Featured SQL Query Highlights</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#key-business-insights">Key Business Insights</a></li>
+    <li><a href="#technologies-used">Technologies Used</a></li>
+    <li><a href="#challenges-encountered">Challenges Encountered</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav>
+              </div>
+          </aside>
+          
+
+          
+          <aside class="tags">
+            <h5>Tags</h5>
+            <ul class="tags-ul list-unstyled list-inline">
+              
+              <li class="list-inline-item"><a href="/tags/sql/"
+                
+              >SQL</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/mysql/"
+                
+              >MySQL</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/database-design/"
+                
+              >Database Design</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/3nf/"
+                
+              >3NF</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/excel/"
+                
+              >Excel</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/data-analytics/"
+                
+              >Data Analytics</a></li>
+              
+            </ul>
+          </aside>
+          
+
+          
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 col-md-12 col-lg-9 p-4">
+        
+      </div>
+    </div>
+  </div>
+  <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
+    <i class="fas fa-angle-up"></i>
+  </button>
+</section>
+
+
+
+<script>
+  var topScroll = document.getElementById("topScroll");
+  window.onscroll = function() {scrollFunction()};
+
+  function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+      topScroll.style.display = "block";
+    } else {
+      topScroll.style.display = "none";
+    }
+  }
+
+  function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+
+  
+  let stickySideBarElem = document.getElementById("stickySideBar");
+  let stickyNavBar =  true ;
+  if(stickyNavBar) {
+    let headerElem = document.getElementById("profileHeader");
+    let headerHeight = headerElem.offsetHeight + 15;
+    stickySideBarElem.style.top = headerHeight + "px";
+  } else {
+    stickySideBarElem.style.top = "50px";
+  }
+</script>
+
+
+
+
+  </div><footer>
+    
+
+
+  
+
+ 
+ 
+<div class="container py-3" id="recent-posts">
+    
+    
+    <div class="h3 text-center text-secondary py-3">
+        Recent Posts
+    </div>
+    <div class="row justify-content-center">
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/bsed-sql-database-project/">
+                        <img src="/images/projects/bsed-er-diagram.jpg" class="card-img-top" alt="SQL &amp; Excel Database Model">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/bsed-sql-database-project/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="SQL &amp; Excel Database Model">SQL &amp; Excel Database …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="why-i-built-this-project">Why I Built This Project</h2>
+<p><strong>Birchwood &amp; Saffron Event Decor (BSED)</strong> Database Model</p>
+<p>After nearly a decade in the event planning and luxury decor industry, I wanted to translate real operational workflows into a relational database model.</p>
+<p>The Birchwood &amp; Saffron Event Decor (BSED) project combines …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">December 4, 2026</span>
+                    <a href="/blogs/bsed-sql-database-project/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/ai_ethics/">
+                        <img src="/images/AI_blog.png" class="card-img-top" alt="The Hidden Cost of AI">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/ai_ethics/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="The Hidden Cost of AI">The Hidden Cost of AI</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="what-metas-georgia-data-center-teaches-us-about-ethical-ai">What Meta&rsquo;s Georgia Data Center Teaches Us About Ethical AI</h2>
+<blockquote>
+<p>Artificial intelligence may seem virtual, but every AI model depends on physical infrastructure, real resources, and real communities.</p>
+</blockquote>
+<h3 id="introduction">Introduction</h3>
+<p>Artificial intelligence <code>(AI)</code> is frequently associated with ethical concerns such as …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 30, 2026</span>
+                    <a href="/blogs/ai_ethics/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/behind_dashboard/">
+                        <img src="/images/dashboard_blog.png" class="card-img-top" alt="Behind Dashboards">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/behind_dashboard/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Behind Dashboards">Behind Dashboards</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="data-analytics-beyond-the-dashboard">Data Analytics Beyond the Dashboard</h2>
+<h3 id="introduction">Introduction</h3>
+<p>Many people associate data analytics with dashboards, reports, and charts. Yet the dashboard is often the smallest part of the analyst&rsquo;s work.</p>
+<p>Behind every metrics, trend line, and KPI (Key Performance Indicator) lies a series of questions, …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 26, 2026</span>
+                    <a href="/blogs/behind_dashboard/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/trust/">
+                        <img src="/images/handshake_trust.png" class="card-img-top" alt="Building Trust">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/trust/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Building Trust">Building Trust</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="building-trust-through-data">Building Trust Through Data</h2>
+<h3 id="introduction">Introduction</h3>
+<p>When I first began my data analytics journey, I believed trust came from accurate calculations, dashboards, and technical skills. Over time, I realized that trust is not created by data alone. It is built when people understand the information, believe the …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 25, 2026</span>
+                    <a href="/blogs/trust/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/ethics_blog/">
+                        <img src="/images/ethics_pic.png" class="card-img-top" alt="Beyond the Login">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/ethics_blog/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Beyond the Login">Beyond the Login</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="can-anonymous-surveys-be-truly-anonymous">Can Anonymous Surveys Be Truly Anonymous?</h2>
+<p>Before studying Data Analytics at TRIOS College, I believed that successful analysis depended mainly on technical skills such as Excel, SQL, data visualization, and statistical methods. This week&rsquo;s study of data ethics changed my perspective. I learned …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 21, 2026</span>
+                    <a href="/blogs/ethics_blog/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/blogs/asking_right_questions/">
+                        <img src="/images/PB-Blog.png" class="card-img-top" alt="Asking Right Questions">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/blogs/asking_right_questions/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Asking Right Questions">Asking Right Questions</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="understanding-the-problem">Understanding the problem</h2>
+<p>One of the most valuable lessons I have learned throughout my career is that successful analysis starts with understanding the problem. Before working with data, I focus on understanding business problem, objectives, stakeholder needs, and the decisions that need to be …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 20, 2026</span>
+                    <a href="/blogs/asking_right_questions/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="text-center pt-2">
+    
+    <span class="px-1">
+        <a href="https://github.com/baggapoonam" target="_blank" aria-label="github">
+            <svg xmlns="http://www.w3.org/2000/svg" width="2.7em" height="2.7em" viewBox="0 0 1792 1792">
+                <path id="footer-socialNetworks-github-svg-path"
+                    d="M522 1352q-8 9-20-3-13-11-4-19 8-9 20 3 12 11 4 19zm-42-61q9 12 0 19-8 6-17-7t0-18q9-7 17 6zm-61-60q-5 7-13 2-10-5-7-12 3-5 13-2 10 5 7 12zm31 34q-6 7-16-3-9-11-2-16 6-6 16 3 9 11 2 16zm129 112q-4 12-19 6-17-4-13-15t19-7q16 5 13 16zm63 5q0 11-16 11-17 2-17-11 0-11 16-11 17-2 17 11zm58-10q2 10-14 14t-18-8 14-15q16-2 18 9zm964-956v960q0 119-84.5 203.5t-203.5 84.5h-224q-16 0-24.5-1t-19.5-5-16-14.5-5-27.5v-239q0-97-52-142 57-6 102.5-18t94-39 81-66.5 53-105 20.5-150.5q0-121-79-206 37-91-8-204-28-9-81 11t-92 44l-38 24q-93-26-192-26t-192 26q-16-11-42.5-27t-83.5-38.5-86-13.5q-44 113-7 204-79 85-79 206 0 85 20.5 150t52.5 105 80.5 67 94 39 102.5 18q-40 36-49 103-21 10-45 15t-57 5-65.5-21.5-55.5-62.5q-19-32-48.5-52t-49.5-24l-20-3q-21 0-29 4.5t-5 11.5 9 14 13 12l7 5q22 10 43.5 38t31.5 51l10 23q13 38 44 61.5t67 30 69.5 7 55.5-3.5l23-4q0 38 .5 103t.5 68q0 22-11 33.5t-22 13-33 1.5h-224q-119 0-203.5-84.5t-84.5-203.5v-960q0-119 84.5-203.5t203.5-84.5h960q119 0 203.5 84.5t84.5 203.5z" />
+
+                <metadata>
+                    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                        xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+                        <rdf:Description about="https://iconscout.com/legal#licenses"
+                            dc:title="Github, Online, Project, Hosting, Square"
+                            dc:description="Github, Online, Project, Hosting, Square" dc:publisher="Iconscout"
+                            dc:date="2016-12-14" dc:format="image/svg+xml" dc:language="en">
+                            <dc:creator>
+                                <rdf:Bag>
+                                    <rdf:li>Font Awesome</rdf:li>
+                                </rdf:Bag>
+                            </dc:creator>
+                        </rdf:Description>
+                    </rdf:RDF>
+                </metadata>
+            </svg>
+        </a>
+    </span>
+    
+
+    
+    <span class="px-1">
+        <a href="https://linkedin.com/in/poonam-bagga-17585524" target="_blank" aria-label="linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" width='2.4em' height='2.4em' fill="#fff" aria-label="LinkedIn"
+                viewBox="0 0 512 512">
+                <rect width="512" height="512" fill="#0077b5" rx="15%" />
+                <circle cx="142" cy="138" r="37" />
+                <path stroke="#fff" stroke-width="66" d="M244 194v198M142 194v198" />
+                <path d="M276 282c0-20 13-40 36-40 24 0 33 18 33 45v105h66V279c0-61-32-89-76-89-34 0-51 19-59 32" />
+            </svg>
+        </a>
+    </span>
+    
+
+    
+
+    
+
+    
+    <a href="https://facebook.com/baggapoonam" target="_blank" aria-label="facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48px" height="48px">
+            <path fill="#3F51B5"
+                d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z" />
+            <path fill="#FFF"
+                d="M34.368,25H31v13h-5V25h-3v-4h3v-2.41c0.002-3.508,1.459-5.59,5.592-5.59H35v4h-2.287C31.104,17,31,17.6,31,18.723V21h4L34.368,25z" />
+        </svg>
+    </a>
+    
+</div><div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-4 text-center">
+            
+                <div class="pb-2">
+                    <a href="http://localhost:1313/" title="Poonam Bagga Profile">
+                        <img alt="Footer logo" src="/pblogo.png"
+                            height="40px" width="40px">
+                    </a>
+                </div>
+            
+            &copy; 2026  All rights reserved
+            <div class="text-secondary">
+                Made with
+                <span class="text-danger">
+                    &#10084;
+                </span>
+                and
+                <a href="https://github.com/gurusabarish/hugo-profile" target="_blank"
+                    title="Designed and developed by gurusabarish">
+                    Hugo Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</footer><script src="/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+        document.documentElement.classList.remove('dark');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+    }
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            document.documentElement.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+
+</script>
+
+
+    <script>
+      
+      window.searchIndexURL = "/index.json";
+    </script>
+    <script src="/js/search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+  <section id="search-content" class="py-2">
+    <div class="container" id="search-results"></div>
+  </section>
+</body>
+
+</html>
